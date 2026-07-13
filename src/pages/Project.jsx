@@ -2,359 +2,168 @@ import React, { useContext } from "react";
 import { motion } from "framer-motion";
 import { ToggleContext } from "../Hooks/ThemeContext";
 
+const responsibilities = [
+  "Optimized report generation workflows by resolving performance bottlenecks that caused slow processing, server crashes, and memory issues during large-scale exports.",
+  "Built and maintained backend services using Ruby on Rails and Node.js for business logic, authentication, and system integrations.",
+  "Developed frontend features with JavaScript and Webix, including dynamic UI behavior, animations, and automated data generation tools.",
+  "Improved Microsoft SQL Server query performance for high-volume reports, helping reduce processing time by up to 50%.",
+  "Conducted code reviews, validated subordinate tasks, and guided teammates toward more efficient and maintainable solutions.",
+  "Worked closely with QA, Support, and Project Managers to support stable deployments and reliable production environments.",
+];
+
+const stack = [
+  "JavaScript",
+  "Node.js",
+  "Ruby on Rails",
+  "Docker",
+  "Microsoft SQL Server",
+];
+
 export const Projects = () => {
   const { isToggle } = useContext(ToggleContext);
 
+  const accentStyles = {
+    badgeBackground: isToggle
+      ? "rgba(34, 197, 94, 0.16)"
+      : "rgba(134, 239, 172, 0.26)",
+    badgeBorder: isToggle
+      ? "rgba(134, 239, 172, 0.28)"
+      : "rgba(34, 197, 94, 0.26)",
+    badgeText: isToggle ? "#dcfce7" : "#166534",
+    cardBackground: isToggle
+      ? "rgba(15, 23, 42, 0.52)"
+      : "rgba(240, 253, 244, 0.82)",
+    checkBackground: "#86efac",
+    checkText: "#14532d",
+  };
+
   return (
-    <section
-      id="projects"
-      className={`${
-        isToggle ? "bg-slate-900 text-white" : "bg-slate-50"
-      } transition duration-700 ease xl:h-full py-20 relative overflow-hidden`}>
-      <div className="m-auto sm:w-[90%] md:w-[60%] ">
-        <h1 className="text-md font-bold text-blue-500 uppercase">Projects</h1>
-        <h2 className="text-2xl font-bold  mt-5">
-          Each Project has a unique piece of development 🧩
-        </h2>
+    <section id="experience" className="section-shell">
+      <div className="section-container">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <div className="section-label">Project experience</div>
+            <h2 className="section-title max-w-3xl">
+              Software Developer III at Jeonsoft Corporation
+            </h2>
+          </div>
+          <p className="section-copy max-w-xl">
+            My recent work centers on HR and payroll systems, performance
+            optimization, backend services, and production-ready internal tools.
+          </p>
+        </div>
 
-        {/* First Project */}
         <motion.div
-          initial={{ scaleY: 0 }}
-          whileInView={{ scaleY: 1 }}
-          transition={{ duration: 1, type: "spring", delay: 0.1 }}
-          viewport={{ once: true }}
-          className="border-r-8 border-blue-400 bg-white rounded-xl shadow-md xxl:flex items-start  gap-5 mt-10">
-          <a
-            className=""
-            href="https://wayfarer-beta.vercel.app/"
-            target="_blank">
-            <img
-              className="w-full h-full object-cover border-slate-600"
-              src="/images/proj1.png"
-              alt=""
-            />
-          </a>
-
-          <div className="w-full xxl:mt-0 sm:mt-5 flex flex-col space-y-5 py-3">
-            <h1 className="text-center text-slate-900 font-bold text-[20px] ">
-              Booking Website 📖
-            </h1>
-            <motion.p
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, type: "tween", delay: 0.2 }}
-              viewport={{ once: true }}
-              className="text-start text-[14px] text-gray-500 px-2">
-              Booking Website Landing Page. The website provides an interface
-              for searching and viewing places around the world especially
-              Philippines .
-            </motion.p>
-            <div className="flex gap-5 text-slate-900 justify-center">
-              <span className="shadow-mmd border-t border-l border-slate-600 px-5 py-2 rounded-md">
-                React
-              </span>
-              <span className="shadow-mmd border-t border-l border-slate-600 px-5 py-2 rounded-md">
-                Tailwind
-              </span>
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65 }}
+          viewport={{ once: true, amount: 0.2 }}
+          className="mt-12 rounded-[34px] p-6 md:p-8"
+          style={{
+            border: "1px solid var(--line)",
+            background: "var(--surface)",
+            boxShadow: "var(--shadow)",
+          }}
+        >
+          <div className="grid gap-8 xl:grid-cols-[240px_1fr]">
+            <div className="rounded-[28px] border p-5" style={{ borderColor: "var(--line)", background: "var(--surface-strong)" }}>
+              <p className="text-sm uppercase tracking-[0.25em]" style={{ color: "var(--muted)" }}>
+                Duration
+              </p>
+              <p className="mt-3 font-['Space_Grotesk'] text-2xl font-bold" style={{ color: "var(--text)" }}>
+                2023 - Present
+              </p>
+              <p className="mt-4 text-sm leading-7" style={{ color: "var(--muted)" }}>
+                Building and improving enterprise HR and payroll systems in a
+                production environment.
+              </p>
             </div>
-            <div className="flex gap-5 items-center justify-center">
-              <a
-                className="flex text-slate-900 font-semibold items-center justify-between gap-2"
-                href="https://github.com/RieEvans/Wayfarer"
-                target="_blank">
-                Code <i className="fa-brands fa-github text-2xl"></i>
-              </a>
-              <a
-                className="flex text-slate-900 font-semibold items-center justify-between gap-2 "
-                href="https://wayfarer-beta.vercel.app/"
-                target="_blank">
-                Live Demo{" "}
-                <i className="fa-solid fa-share-from-square text-2xl"></i>
-              </a>
-            </div>
-          </div>
-        </motion.div>
 
-        {/* 2nd Project */}
-        <div className=" bg-white text-slate-900 rounded-xl shadow-md xxl:flex xl:flex-row-reverse  items-start  gap-5 mt-10 border-l-8 border-red-400">
-          <a className="" href="https://cartimar.vercel.app/" target="_blank">
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, type: "tween", delay: 0.2 }}
-              viewport={{ once: true }}>
-              <img
-                className="w-full h-full object-cover "
-                src="/images/proj3.png"
-                alt=""
+            <div className="relative pl-8 md:pl-10">
+              <div
+                className="absolute bottom-0 left-2 top-0 w-px"
+                style={{ background: "linear-gradient(180deg, rgba(249,115,22,0.9), rgba(14,165,233,0.45))" }}
               />
-            </motion.div>
-          </a>
 
-          <div className="w-full xxl:mt-0 sm:mt-5 flex flex-col space-y-4 p-5  ">
-            <h1 className="text-center  font-bold text-[20px] ">
-              Add to Cart Website 🛒
-            </h1>
-            <motion.p
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, type: "tween", delay: 0.2 }}
-              viewport={{ once: true }}
-              className="text-start text-[14px] tracking-wide text-gray-500">
-              E-Commerce website built with Tailwind and React JS. Provides a
-              user interface with an interactive and functionality display.
-            </motion.p>
-            <div className="flex gap-5 justify-center">
-              <span className="shadow-mmd px-5 py-2 rounded-md border-t border-l border-slate-600">
-                React
-              </span>
-              <span className="shadow-mmd px-5 py-2 rounded-md border-t border-l border-slate-600">
-                Tailwind
-              </span>
-            </div>
-            <div className="flex gap-5 items-center justify-center">
-              <a
-                className="flex font-semibold items-center justify-between gap-2"
-                href="https://github.com/RieEvans/Cartimar"
-                target="_blank">
-                Code <i className="fa-brands fa-github text-2xl"></i>
-              </a>
-              <a
-                className="flex font-semibold items-center justify-between gap-2 "
-                href="https://cartimar.vercel.app/"
-                target="_blank">
-                Live Demo{" "}
-                <i className="fa-solid fa-share-from-square text-2xl"></i>
-              </a>
-            </div>
-          </div>
-        </div>
+              <div className="relative">
+                <div className="absolute left-[-1.85rem] top-2 h-4 w-4 rounded-full border-4 border-white shadow-lg md:left-[-2.35rem]" style={{ background: "var(--accent)" }} />
 
-        {/* 3rd Project */}
-        <div className="bg-white text-slate-900 rounded-xl shadow-md xxl:flex  items-start  gap-5 mt-10 border-r-8 border-green-400">
-          <a
-            className=""
-            href="https://todo-app-five-opal.vercel.app/"
-            target="_blank">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, type: "tween", delay: 0.2 }}
-              viewport={{ once: true }}>
-              <img
-                className="w-full h-full object-cover "
-                src="/images/proj2.png"
-                alt=""
-              />
-            </motion.div>
-          </a>
+                <div className="rounded-[28px] border p-6 md:p-7" style={{ borderColor: "var(--line)", background: "var(--surface-strong)" }}>
+                  <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+                    <div>
+                      <p className="text-sm uppercase tracking-[0.25em]" style={{ color: "var(--muted)" }}>
+                        Company
+                      </p>
+                      <h3 className="mt-2 font-['Space_Grotesk'] text-2xl font-bold" style={{ color: "var(--text)" }}>
+                        Jeonsoft Corporation
+                      </h3>
+                    </div>
+                    <div
+                      className="rounded-full border px-4 py-2 text-sm font-semibold"
+                      style={{
+                        background: accentStyles.badgeBackground,
+                        borderColor: accentStyles.badgeBorder,
+                        color: accentStyles.badgeText,
+                      }}
+                    >
+                      Software Developer III
+                    </div>
+                  </div>
 
-          <div className="w-full xl:mt-0 sm:mt-5 flex flex-col space-y-5 py-3  ">
-            <h1 className="text-center font-bold text-[20px] ">Todo App 🖊️</h1>
-            <motion.p
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, type: "tween", delay: 0.2 }}
-              viewport={{ once: true }}
-              className="text-start text-[14px] tracking-wide px-5 text-gray-500">
-              The todo app developed with React.js and local storage provides a
-              streamlined and intuitive user experience for task management.
-              With the help of React.js.
-            </motion.p>
-            <div className="flex gap-5 justify-center">
-              <span className="shadow-mmd px-5 py-2 rounded-md border-t border-l border-slate-600">
-                React
-              </span>
-              <span className="shadow-mmd px-5 py-2 rounded-md border-t border-l border-slate-600">
-                Tailwind
-              </span>
-            </div>
-            <div className="flex gap-5 items-center justify-center">
-              <a
-                className="flex font-semibold items-center justify-between gap-2"
-                href="https://github.com/RieEvans/TodoApp"
-                target="_blank">
-                Code <i className="fa-brands fa-github text-2xl"></i>
-              </a>
-              <a
-                className="flex font-semibold items-center justify-between gap-2 "
-                href="https://todo-app-five-opal.vercel.app/"
-                target="_blank">
-                Live Demo{" "}
-                <i className="fa-solid fa-share-from-square text-2xl"></i>
-              </a>
-            </div>
-          </div>
-        </div>
+                  <p className="mt-6 text-base leading-8" style={{ color: "var(--muted)" }}>
+                    I contribute to enterprise software focused on HR and payroll,
+                    with hands-on work across backend services, internal tooling,
+                    frontend features, data-heavy reports, and production
+                    performance improvements.
+                  </p>
 
-        {/* 4th Project */}
-        <div className="bg-white rounded-xl text-slate-900 shadow-md xxl:flex xl:flex-row-reverse items-start mt-10 border-l-8 border-purple-400">
-          <a
-            className=""
-            href="https://dictionary-ten-ashy.vercel.app/"
-            target="_blank">
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, type: "tween", delay: 0.2 }}
-              viewport={{ once: true }}>
-              <img
-                className="w-full h-full object-cover border"
-                src="/images/proj4.png"
-                alt=""
-              />
-            </motion.div>
-          </a>
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {stack.map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em]"
+                        style={{
+                          background: accentStyles.badgeBackground,
+                          borderColor: accentStyles.badgeBorder,
+                          color: accentStyles.badgeText,
+                        }}
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
 
-          <div className="w-full xl:mt-0 sm:mt-5 flex flex-col space-y-5 py-5   ">
-            <h1 className="text-center font-bold text-[20px] ">
-              Dictionary 📖
-            </h1>
-            <motion.p
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, type: "tween", delay: 0.2 }}
-              viewport={{ once: true }}
-              className="text-center text-[14px] text-gray-500">
-              Dictionary website using API
-            </motion.p>
-            <div className="flex gap-5 justify-center">
-              <span className="shadow-mmd px-5 py-2 rounded-md border-t border-l border-slate-600">
-                React
-              </span>
-              <span className="shadow-mmd px-5 py-2 rounded-md border-t border-l border-slate-600">
-                Tailwind
-              </span>
-            </div>
-            <div className="flex gap-5 items-center justify-center">
-              <a
-                className="flex font-semibold items-center justify-between gap-2"
-                href="https://github.com/RieEvans/Dictionary"
-                target="_blank">
-                Code <i className="fa-brands fa-github text-2xl"></i>
-              </a>
-              <a
-                className="flex font-semibold items-center justify-between gap-2 "
-                href="https://dictionary-ten-ashy.vercel.app/"
-                target="_blank">
-                Live Demo{" "}
-                <i className="fa-solid fa-share-from-square text-2xl"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* 5th Project */}
-        <div className="bg-white rounded-xl text-slate-900 shadow-md xxl:flex items-start gap-5 mt-10 border-r-8 border-indigo-400">
-          <a
-            className=""
-            href="https://rieevans.github.io/jobportal.github.io/"
-            target="_blank">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, type: "tween", delay: 0.2 }}
-              viewport={{ once: true }}>
-              <img
-                className="w-full h-full object-cover "
-                src="/images/proj5.png"
-                alt=""
-              />
-            </motion.div>
-          </a>
-
-          <div className="w-full xl:mt-0 sm:mt-5 flex flex-col space-y-5 py-5  ">
-            <h1 className="text-center font-bold text-[20px] ">
-              Job Hunt Portal 🤸🏻
-            </h1>
-            <motion.p
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, type: "tween", delay: 0.2 }}
-              viewport={{ once: true }}
-              className="text-center px-5 text-[14px] text-gray-500">
-              Landing page for Job hunt. Built with HTML CSS and JS
-            </motion.p>
-            <div className="flex gap-5 justify-center">
-              <span className="shadow-mmd px-5 py-2 rounded-md border-t border-l border-slate-600 ">
-                HTML CSS
-              </span>
-              <span className="shadow-mmd px-5 py-2 rounded-md border-t border-l border-slate-600">
-                JAVASCRIPT
-              </span>
-            </div>
-            <div className="flex gap-5 items-center justify-center">
-              <a
-                className="flex font-semibold items-center justify-between gap-2"
-                href="https://github.com/RieEvans/jobportal.github.io"
-                target="_blank">
-                Code <i className="fa-brands fa-github text-2xl"></i>
-              </a>
-              <a
-                className="flex font-semibold items-center justify-between gap-2 "
-                href="https://rieevans.github.io/jobportal.github.io/"
-                target="_blank">
-                Live Demo{" "}
-                <i className="fa-solid fa-share-from-square text-2xl"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* 6th Project */}
-        <motion.div
-          initial={{ scaleY: 0 }}
-          whileInView={{ scaleY: 1 }}
-          transition={{ duration: 1, type: "spring", delay: 0.1 }}
-          viewport={{ once: true }}
-          className="bg-white text-slate-900 rounded-xl shadow-md xxl:flex xl:flex-row-reverse items-start gap-5 mt-10 border-l-8 border-violet-900">
-    
-            <a
-              className=""
-              href="https://rieevans.github.io/getCoins/tokens.html"
-              target="_blank">
-          
-                <img
-                  className="w-full h-full object-cover "
-                  src="/images/proj6.png"
-                  alt=""
-                />
-     
-            </a>
-
-          <div className="w-full xl:mt-0 sm:mt-5 flex flex-col space-y-5 py-5  ">
-            <h1 className="text-center font-bold text-[20px] ">getCoins 🪙</h1>
-            <motion.p
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, type: "tween", delay: 0.2 }}
-              viewport={{ once: true }}
-              className="text-center text-[14px] px-5 text-gray-500">
-              My First Project NFT Website Landing Page using HTML CSS &
-              Javascript.
-            </motion.p>
-            <div className="flex gap-5 justify-center">
-              <span className="shadow-mmd px-5 py-2 rounded-md border-t border-l border-slate-600 ">
-                HTML CSS
-              </span>
-              <span className="shadow-mmd px-5 py-2 rounded-md border-t border-l border-slate-600">
-                JAVASCRIPT
-              </span>
-            </div>
-            <div className="flex gap-5 items-center justify-center">
-              <a
-                className="flex font-semibold items-center justify-between gap-2"
-                href="https://github.com/RieEvans/getCoins"
-                target="_blank">
-                Code <i className="fa-brands fa-github text-2xl"></i>
-              </a>
-              <a
-                className="flex font-semibold items-center justify-between gap-2 "
-                href="https://rieevans.github.io/getCoins/tokens.html"
-                target="_blank">
-                Live Demo{" "}
-                <i className="fa-solid fa-share-from-square text-2xl"></i>
-              </a>
+                  <div className="mt-8 grid gap-4">
+                    {responsibilities.map((item, index) => (
+                      <motion.div
+                        key={item}
+                        initial={{ opacity: 0, x: 20 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.45, delay: index * 0.06 }}
+                        viewport={{ once: true }}
+                        className="flex gap-4 rounded-[22px] border p-4"
+                        style={{
+                          borderColor: "var(--line)",
+                          background: accentStyles.cardBackground,
+                        }}
+                      >
+                        <div
+                          className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
+                          style={{
+                            background: accentStyles.checkBackground,
+                            color: accentStyles.checkText,
+                          }}
+                        >
+                          <i className="fa-solid fa-check" />
+                        </div>
+                        <p className="text-[15px] leading-7" style={{ color: "var(--text)" }}>
+                          {item}
+                        </p>
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </motion.div>

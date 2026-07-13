@@ -1,9 +1,6 @@
-import React, { createContext } from 'react'
+import { createContext } from "react";
 
-export const ToggleContext = createContext()
-
-export const ThemeContext = () => {
-  return (
-    Throw ('Application must be Inside the Provider') 
-  )
-}
+export const ToggleContext = createContext({
+  isToggle: false,
+  setToggle: () => {},
+});
