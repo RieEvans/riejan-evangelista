@@ -26,14 +26,17 @@ export const Contact = () => {
   return (
     <section id="contact" className="section-shell pb-20">
       <div className="section-container">
-        <div className="glass-panel relative overflow-hidden rounded-[36px] p-8 md:p-10">
+        <div className="glass-panel relative overflow-hidden rounded-[36px] p-6 md:p-10">
           <div className="absolute -right-12 top-0 h-40 w-40 rounded-full bg-sky-300/25 blur-3xl" />
           <div className="absolute -left-8 bottom-0 h-40 w-40 rounded-full bg-orange-300/25 blur-3xl" />
 
           <div className="relative grid gap-10 xl:grid-cols-[1fr_0.9fr]">
             <div>
               <div className="section-label">Contact</div>
-              <h2 className="section-title max-w-2xl">
+              <h2
+                className="section-title max-w-2xl"
+                style={{ fontSize: "clamp(1.6rem, 1.2rem + 2.2vw, 3rem)" }}
+              >
                 Let&apos;s build something clean, responsive, and memorable.
               </h2>
               <p className="section-copy mt-6 max-w-xl">
@@ -41,10 +44,10 @@ export const Contact = () => {
                 mind, I&apos;d be glad to connect and talk through it.
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
                 <a
                   href="mailto:riejanevangelista1620@gmail.com"
-                  className="glow-button"
+                  className="glow-button w-full sm:w-auto"
                 >
                   <i className="fa-solid fa-paper-plane mr-2" />
                   Email me
@@ -53,7 +56,7 @@ export const Contact = () => {
                   href="https://github.com/RieEvans"
                   target="_blank"
                   rel="noreferrer"
-                  className="ghost-button"
+                  className="ghost-button w-full sm:w-auto"
                 >
                   <i className="fa-brands fa-github mr-2" />
                   Follow on GitHub
@@ -76,17 +79,20 @@ export const Contact = () => {
                     }}
                   >
                     <div className="flex items-start gap-4">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 text-white">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-slate-900 text-white">
                         <i className={`fa-solid ${item.icon}`} />
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <p
                           className="text-sm uppercase tracking-[0.2em]"
                           style={{ color: "var(--muted)" }}
                         >
                           {item.title}
                         </p>
-                        <p className="mt-2 text-lg font-semibold" style={{ color: "var(--text)" }}>
+                        <p
+                          className="fluid-contact-value mt-2 font-semibold"
+                          style={{ color: "var(--text)" }}
+                        >
                           {item.value}
                         </p>
                       </div>

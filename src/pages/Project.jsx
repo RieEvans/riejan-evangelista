@@ -58,14 +58,14 @@ export const Projects = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65 }}
           viewport={{ once: true, amount: 0.2 }}
-          className="mt-12 rounded-[34px] p-6 md:p-8"
+          className="mt-12 rounded-[34px] p-4 sm:p-6 md:p-8"
           style={{
             border: "1px solid var(--line)",
             background: "var(--surface)",
             boxShadow: "var(--shadow)",
           }}
         >
-          <div className="grid gap-8 xl:grid-cols-[240px_1fr]">
+          <div className="grid gap-6 sm:gap-8 xl:grid-cols-[240px_1fr]">
             <div className="rounded-[28px] border p-5" style={{ borderColor: "var(--line)", background: "var(--surface-strong)" }}>
               <p className="text-sm uppercase tracking-[0.25em]" style={{ color: "var(--muted)" }}>
                 Duration
@@ -79,14 +79,14 @@ export const Projects = () => {
               </p>
             </div>
 
-            <div className="relative pl-8 md:pl-10">
+            <div className="relative pl-6 sm:pl-8 md:pl-10">
               <div
-                className="absolute bottom-0 left-2 top-0 w-px"
+                className="absolute bottom-0 left-1.5 top-0 w-px sm:left-2"
                 style={{ background: "linear-gradient(180deg, rgba(249,115,22,0.9), rgba(14,165,233,0.45))" }}
               />
 
               <div className="relative">
-                <div className="absolute left-[-1.85rem] top-2 h-4 w-4 rounded-full border-4 border-white shadow-lg md:left-[-2.35rem]" style={{ background: "var(--accent)" }} />
+                <div className="absolute left-[-1.38rem] top-2 h-4 w-4 rounded-full border-4 border-white shadow-lg sm:left-[-1.85rem] md:left-[-2.35rem]" style={{ background: "var(--accent)" }} />
 
                 <div className="rounded-[28px] border p-6 md:p-7" style={{ borderColor: "var(--line)", background: "var(--surface-strong)" }}>
                   <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
@@ -99,7 +99,7 @@ export const Projects = () => {
                       </h3>
                     </div>
                     <div
-                      className="rounded-full border px-4 py-2 text-sm font-semibold"
+                      className="w-fit rounded-full border px-4 py-2 text-sm font-semibold"
                       style={{
                         background: accentStyles.badgeBackground,
                         borderColor: accentStyles.badgeBorder,

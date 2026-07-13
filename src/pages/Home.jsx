@@ -29,7 +29,7 @@ export const Home = () => {
     : "rgba(255, 255, 255, 0.82)";
 
   return (
-    <section id="home" className="section-shell pt-36 md:pt-40">
+    <section id="home" className="section-shell pt-[11.5rem] min-[390px]:pt-[12.5rem] min-[430px]:pt-56 md:pt-40">
       <div className="section-container">
         <div className="grid items-center gap-12 xl:grid-cols-[1.15fr_0.85fr]">
           <motion.div
@@ -38,7 +38,7 @@ export const Home = () => {
             transition={{ duration: 0.8 }}
             className="relative z-10"
           >
-            <div className="section-label">
+            <div className="section-label max-w-[280px] min-[430px]:max-w-none">
               Software Developer III with frontend and backend experience
             </div>
 
@@ -54,27 +54,27 @@ export const Home = () => {
               optimization for large-scale reporting systems.
             </p>
 
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+            <div className="mt-8 grid gap-3 sm:flex sm:flex-row">
               <a
                 href="#experience"
-                className="glow-button"
+                className="glow-button w-full sm:w-auto"
               >
                 View experience
               </a>
               <a
                 href="#contact"
-                className="ghost-button"
+                className="ghost-button w-full sm:w-auto"
               >
                 Start a conversation
               </a>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            <div className="mt-10 grid gap-3 sm:flex sm:flex-wrap sm:items-center">
               <a
                 href="https://www.linkedin.com/in/riejan-evangelista-cpe-b111b0247/"
                 target="_blank"
                 rel="noreferrer"
-                className="ghost-button !px-5"
+                className="ghost-button w-full !px-5 sm:w-auto"
               >
                 <i className="fa-brands fa-linkedin mr-2" />
                 LinkedIn
@@ -83,7 +83,7 @@ export const Home = () => {
                 href="https://github.com/RieEvans"
                 target="_blank"
                 rel="noreferrer"
-                className="ghost-button !px-5"
+                className="ghost-button w-full !px-5 sm:w-auto"
               >
                 <i className="fa-brands fa-github mr-2" />
                 GitHub
@@ -139,7 +139,7 @@ export const Home = () => {
                 />
               </div>
 
-              <div className="relative mt-6 grid grid-cols-2 gap-3">
+              <div className="relative mt-6 grid gap-3 sm:grid-cols-2">
                 {stack.map((item, index) => (
                   <motion.div
                     key={item.name}
