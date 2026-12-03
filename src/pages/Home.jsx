@@ -1,187 +1,70 @@
-import React, { useContext } from "react";
-import { motion } from "framer-motion";
+import { useContext } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { ToggleContext } from "../Hooks/ThemeContext";
-
-const stack = [
-  { name: "React", icon: "/images/react.svg" },
-  { name: "Ruby on Rails", icon: "/images/ruby_logo.png" },
-  { name: "Node.js", icon: "/images/node_js_logo.png" },
-  { name: "Webix", icon: "/images/webix_logo.png" },
-  { name: "Tailwind", icon: "/images/tailwind.svg" },
-];
-
-const metrics = [
-  { label: "Experience", value: "3 years in HR and payroll systems" },
-  { label: "Current role", value: "Software Developer III at Jeonsoft" },
-  { label: "Based in", value: "Rodriguez, Rizal, Philippines" },
-];
 
 export const Home = () => {
   const { isToggle } = useContext(ToggleContext);
-  const heroCardBackground = isToggle
-    ? "rgba(15, 23, 42, 0.92)"
-    : "rgba(255, 255, 255, 0.82)";
-  const portraitFrameBackground = isToggle
-    ? "rgba(15, 23, 42, 0.78)"
-    : "rgba(255, 255, 255, 0.55)";
-  const focusBackground = isToggle
-    ? "rgba(15, 23, 42, 0.95)"
-    : "rgba(255, 255, 255, 0.82)";
+  const reducedMotion = useReducedMotion();
+  const muted = isToggle ? "text-slate-300" : "text-slate-600";
+  const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500";
 
   return (
-    <section id="home" className="section-shell pt-[11.5rem] min-[390px]:pt-[12.5rem] min-[430px]:pt-56 md:pt-40">
-      <div className="section-container">
-        <div className="grid items-center gap-12 xl:grid-cols-[1.15fr_0.85fr]">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="relative z-10"
-          >
-            <div className="section-label max-w-[280px] min-[430px]:max-w-none">
-              Software Developer III with frontend and backend experience
-            </div>
+    <section
+      id="home"
+      aria-labelledby="home-heading"
+      className={`${isToggle ? "bg-slate-900 text-white" : "bg-slate-50 text-slate-900"} relative isolate overflow-hidden pb-16 pt-32 md:pb-20 md:pt-40 xl:flex xl:min-h-screen xl:items-center`}
+    >
+      <div aria-hidden="true" className={`pointer-events-none absolute -right-40 top-20 -z-10 h-[480px] w-[480px] rounded-full border-[60px] ${isToggle ? "border-slate-800" : "border-blue-100/60"}`} />
+      <div className="mx-auto grid w-[90%] max-w-6xl items-center gap-12 xl:grid-cols-[1.3fr_1fr] xl:gap-16">
+        <motion.div
+          initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <p className="text-sm font-semibold uppercase tracking-widest text-blue-500">Full Stack Developer</p>
+          <h1 id="home-heading" className="mt-5 text-4xl font-bold leading-tight tracking-tight md:text-6xl">
+            Hi, I&apos;m<br />
+            Riejan <span className="text-blue-500">Evangelista.</span>
+          </h1>
+          <p className={`mt-6 max-w-lg text-base leading-8 ${muted}`}>
+            I build, enhance, and maintain web applications, bringing together intuitive frontend experiences, reliable backend systems, and efficient database solutions. With 3 years of experience in full-stack development, I&apos;m driven by curiosity, continuous learning, and a passion for exploring new technologies. I enjoy turning ideas into practical solutions and finding smarter ways to build better software.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#projects" className={`${focus} inline-flex items-center gap-3 rounded-lg bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700`}>
+              Explore my work <span aria-hidden="true">↗</span>
+            </a>
+            <a href="#contact" className={`${focus} rounded-lg border px-6 py-3.5 text-sm font-semibold transition-colors ${isToggle ? "border-slate-600 hover:bg-slate-800" : "border-slate-300 hover:bg-white"}`}>
+              Let&apos;s talk
+            </a>
+          </div>
+          <div className={`mt-8 flex flex-wrap items-center gap-5 text-sm ${muted}`}>
+            <span className="text-xs">Find me on</span>
+            <a href="https://github.com/RieEvans" target="_blank" rel="noopener noreferrer" className={`${focus} inline-flex items-center gap-2 rounded hover:text-blue-500`}>
+              <i aria-hidden="true" className="fa-brands fa-github text-xl" /> GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/riejan-evangelista-cpe-b111b0247/" target="_blank" rel="noopener noreferrer" className={`${focus} inline-flex items-center gap-2 rounded hover:text-blue-500`}>
+              <i aria-hidden="true" className="fa-brands fa-linkedin text-xl" /> LinkedIn
+            </a>
+          </div>
+        </motion.div>
 
-            <h1 className="section-title max-w-3xl">
-              Building fast, reliable business systems with clean interfaces and
-              strong engineering foundations.
-            </h1>
-
-            <p className="section-copy mt-6 max-w-2xl">
-              I am Riejan Evangelista, a full stack web developer with 3 years
-              of experience building HR and payroll solutions. My work spans
-              frontend UI, backend services, API integration, and SQL
-              optimization for large-scale reporting systems.
-            </p>
-
-            <div className="mt-8 grid gap-3 sm:flex sm:flex-row">
-              <a
-                href="#experience"
-                className="glow-button w-full sm:w-auto"
-              >
-                View experience
-              </a>
-              <a
-                href="#contact"
-                className="ghost-button w-full sm:w-auto"
-              >
-                Start a conversation
-              </a>
-            </div>
-
-            <div className="mt-10 grid gap-3 sm:flex sm:flex-wrap sm:items-center">
-              <a
-                href="https://www.linkedin.com/in/riejan-evangelista-cpe-b111b0247/"
-                target="_blank"
-                rel="noreferrer"
-                className="ghost-button w-full !px-5 sm:w-auto"
-              >
-                <i className="fa-brands fa-linkedin mr-2" />
-                LinkedIn
-              </a>
-              <a
-                href="https://github.com/RieEvans"
-                target="_blank"
-                rel="noreferrer"
-                className="ghost-button w-full !px-5 sm:w-auto"
-              >
-                <i className="fa-brands fa-github mr-2" />
-                GitHub
-              </a>
-            </div>
-
-            <div className="mt-12 grid gap-4 md:grid-cols-3">
-              {metrics.map((item, index) => (
-                <motion.div
-                  key={item.label}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.12 }}
-                  viewport={{ once: true }}
-                  className="glass-panel rounded-[28px] p-5"
-                >
-                  <p
-                    className="text-sm uppercase tracking-[0.2em]"
-                    style={{ color: "var(--muted)" }}
-                  >
-                    {item.label}
-                  </p>
-                  <p className="mt-3 text-lg font-semibold" style={{ color: "var(--text)" }}>
-                    {item.value}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.15 }}
-            className="relative"
-          >
-            <div
-              className={`glass-panel relative overflow-hidden rounded-[36px] p-5 md:p-7 ${
-                isToggle ? "bg-slate-950/60" : ""
-              }`}
-              style={{ background: heroCardBackground }}
-            >
-              <div className="absolute inset-x-8 top-8 h-24 rounded-full bg-gradient-to-r from-amber-300/40 via-rose-300/30 to-sky-300/40 blur-3xl" />
-
-              <div
-                className="relative rounded-[30px] border border-white/40 p-4 shadow-2xl"
-                style={{ background: portraitFrameBackground }}
-              >
-                <img
-                  src="/images/my_profile.png"
-                  alt="Riejan Evangelista portrait"
-                  className="profile h-[420px] w-full rounded-[26px] object-cover md:h-[520px]"
-                />
-              </div>
-
-              <div className="relative mt-6 grid gap-3 sm:grid-cols-2">
-                {stack.map((item, index) => (
-                  <motion.div
-                    key={item.name}
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.1 + index * 0.08 }}
-                    viewport={{ once: true }}
-                    className="glass-panel flex items-center gap-3 rounded-2xl px-4 py-3"
-                  >
-                    <img src={item.icon} alt={item.name} className="h-10 w-10" />
-                    <div>
-                      <p className="text-sm" style={{ color: "var(--muted)" }}>
-                        Core stack
-                      </p>
-                      <p className="font-semibold" style={{ color: "var(--text)" }}>
-                        {item.name}
-                      </p>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-
-              <motion.div
-                animate={{ y: [0, -6, 0] }}
-                transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
-                className="mt-5 rounded-[24px] border border-white/40 px-5 py-4 shadow-xl backdrop-blur"
-                style={{ background: focusBackground }}
-              >
-                <p
-                  className="text-xs uppercase tracking-[0.25em]"
-                  style={{ color: "var(--muted)" }}
-                >
-                  Focus
-                </p>
-                <p className="mt-2 font-semibold" style={{ color: "var(--text)" }}>
-                  Full stack delivery, UI engineering, and high-volume system optimization
-                </p>
-              </motion.div>
-            </div>
-          </motion.div>
-        </div>
+        <motion.figure
+          initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="relative mx-auto hidden w-full max-w-sm xl:block xl:max-w-none"
+        >
+          <div aria-hidden="true" className="absolute -bottom-3 -right-3 left-5 top-5 rounded-[2rem] bg-blue-500" />
+          <div className={`relative overflow-hidden rounded-[2rem] border-4 ${isToggle ? "border-slate-800 bg-slate-800" : "border-white bg-white"}`}>
+            <img src="/images/leftImg.jpg" alt="Riejan Evangelista" width="640" height="800" className="aspect-[4/5] w-full object-cover object-top" />
+            <figcaption className={`flex flex-wrap items-center justify-between gap-2 px-5 py-4 ${isToggle ? "bg-slate-800" : "bg-white"}`}>
+              <span className="text-sm font-semibold">Always building. Always learning.</span>
+              <span className="font-mono text-xs text-blue-500" aria-hidden="true">&lt;/&gt;</span>
+            </figcaption>
+          </div>
+        </motion.figure>
       </div>
     </section>
   );
 };
+

@@ -13,46 +13,37 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [isToggle, setToggle] = useState(() => {
     const savedToggle = localStorage.getItem("darkmodes");
-    return savedToggle !== null ? JSON.parse(savedToggle) : false;
+    return savedToggle !== null ? JSON.parse(savedToggle) : null;
   });
 
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setLoading(false);
-    }, 900);
-
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
-    const theme = isToggle ? "dark" : "light";
-    document.documentElement.dataset.theme = theme;
-    document.body.dataset.theme = theme;
-  }, [isToggle]);
-
-  const handleToggle = () => {
-    setToggle((current) => {
-      const next = !current;
-      localStorage.setItem("darkmodes", JSON.stringify(next));
-      return next;
-    });
+  // function to handle toggling 
+  const handleToggle = _ => {
+    const newToggle = !isToggle;
+    setToggle(newToggle);
+    localStorage.setItem("darkmodes", JSON.stringify(newToggle)); //update localStorage
   };
 
+  setTimeout(() => {
+    setLoading(false);
+  }, 1000);
+  
   if (loading) {
     return <LoadingState />;
   }
 
   return (
-    <ToggleContext.Provider value={{ isToggle, setToggle: handleToggle }}>
-      <main className={isToggle ? "theme-dark" : "theme-light"}>
-        <Header />
-        <Home />
-        <About />
-        <Projects />
-        <Skills />
-        <Contact />
-        <Footer />
+    <>
+      <main>
+        <ToggleContext.Provider value={{ isToggle, setToggle: handleToggle }}>
+          <Header />
+          <Home />
+          <About />
+          <Projects />
+          <Skills />
+          <Contact />
+          <Footer />
+        </ToggleContext.Provider>
       </main>
-    </ToggleContext.Provider>
+    </>
   );
 }

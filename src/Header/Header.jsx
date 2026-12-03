@@ -2,119 +2,57 @@ import React, { useContext } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { ToggleContext } from "../Hooks/ThemeContext";
 
-const navItems = [
-  { href: "#home", label: "Home", icon: "fa-house" },
-  { href: "#about", label: "About", icon: "fa-user" },
-  { href: "#experience", label: "Experience", icon: "fa-briefcase" },
-  { href: "#skills", label: "Skills", icon: "fa-layer-group" },
-  { href: "#contact", label: "Contact", icon: "fa-paper-plane" },
-];
-
 export const Header = () => {
+  // Context Hook
+
   const { isToggle, setToggle } = useContext(ToggleContext);
+  // Animation Scroll Progress
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 28,
+    stiffness: 100,
+    damping: 30,
     restDelta: 0.001,
   });
 
-  const shellBackground = isToggle
-    ? "rgba(9, 17, 31, 0.88)"
-    : "rgba(255, 255, 255, 0.78)";
-  const shellText = isToggle ? "#f8fafc" : "#0f172a";
-  const shellMuted = isToggle ? "#cbd5e1" : "#475569";
-  const hoverBackground = isToggle ? "rgba(255,255,255,0.1)" : "rgba(255,255,255,0.82)";
-
+  
   return (
-    <>
+    <section  className={`${isToggle ? "text-white" : ""} z-50 relative `}>
       <motion.div
         style={{ scaleX }}
-        className="fixed left-0 right-0 top-0 z-[70] h-[3px] origin-left bg-gradient-to-r from-amber-400 via-rose-500 to-sky-500"
-      />
-
-      <header className="fixed inset-x-0 top-0 z-[60] px-3 py-3 min-[430px]:px-4 min-[430px]:py-4 md:px-6">
-        <div
-          className="mx-auto flex w-full max-w-6xl flex-col gap-2 rounded-[24px] px-3 py-3 shadow-[0_18px_60px_rgba(15,23,42,0.12)] backdrop-blur-xl transition duration-500 min-[430px]:gap-3 min-[430px]:rounded-[28px] min-[430px]:px-4 md:flex-row md:items-center md:justify-between md:rounded-full"
-          style={{
-            border: "1px solid var(--line)",
-            background: shellBackground,
-          }}
-        >
-          <div className="flex items-center justify-between gap-3">
-            <a
-              href="#home"
-              className="font-['Space_Grotesk'] text-xs font-semibold uppercase tracking-[0.24em] min-[430px]:text-sm min-[430px]:tracking-[0.32em]"
-              style={{ color: shellText }}
-            >
-              Riejan
-            </a>
-
-            <button
-              type="button"
-              onClick={setToggle}
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition duration-300 hover:-translate-y-0.5 hover:shadow-lg min-[430px]:h-11 min-[430px]:w-11"
-              style={{
-                border: "1px solid var(--line)",
-                background: "var(--surface-strong)",
-                color: isToggle ? "#fbbf24" : shellText,
-              }}
-              aria-label="Toggle theme"
-            >
-              <i className={`fa-solid ${isToggle ? "fa-sun" : "fa-moon"}`} />
-            </button>
-          </div>
-
-          <nav className="hidden items-center gap-2 md:flex">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="group inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition duration-300 hover:bg-white/80"
-                style={{ color: shellMuted }}
-                onMouseEnter={(event) => {
-                  event.currentTarget.style.background = hoverBackground;
-                  event.currentTarget.style.color = shellText;
-                }}
-                onMouseLeave={(event) => {
-                  event.currentTarget.style.background = "transparent";
-                  event.currentTarget.style.color = shellMuted;
-                }}
-              >
-                <i
-                  className={`fa-solid ${item.icon} text-[12px] transition duration-300 group-hover:scale-110`}
-                />
-                <span>{item.label}</span>
-              </a>
-            ))}
-          </nav>
-
-        </div>
-      </header>
-
-      <nav
-        className="fixed inset-x-3 bottom-3 z-[65] grid grid-cols-5 gap-1.5 rounded-[24px] p-2 shadow-[0_18px_60px_rgba(15,23,42,0.18)] backdrop-blur-xl min-[430px]:inset-x-4 min-[430px]:bottom-4 min-[430px]:gap-2 min-[430px]:rounded-[28px] md:hidden"
-        style={{
-          border: "1px solid var(--line)",
-          background: shellBackground,
-        }}
-      >
-        {navItems.map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
-            className="flex min-h-[42px] flex-col items-center justify-center rounded-2xl px-1 py-2 text-[10px] font-medium transition duration-300 min-[430px]:min-h-[52px] min-[430px]:text-[11px]"
-            style={{
-              color: shellMuted,
-              background: isToggle ? "rgba(255,255,255,0.05)" : "rgba(255,255,255,0.58)",
-            }}
-            aria-label={item.label}
-          >
-            <i className={`fa-solid ${item.icon} text-sm`} />
-            <span className="mt-1 hidden leading-none min-[430px]:inline">{item.label}</span>
+        className="fixed left-0 right-0 bottom-0 h-[4px] z-50 bg-indigo-600">
+        <h1>
+          <code>useScroll</code>
+        </h1>
+      </motion.div>{" "}
+      {/* Scroll Line Progress */}
+      <header className=" z-50 flex xl:flex justify-center fixed bottom-0 h-[8vh] w-full xl:top-40 xl:right-6 xl:h-[60vh] xl:w-[60px] bg-red-500 xl:rounded-md bg-clip-padding backdrop-filter backdrop-blur-2xl bg-opacity-0 border-t xl:border border-blue-300 p-5">
+        <nav className="flex space-x-10 xl:space-x-0 xl:flex-col xl:space-y-10 py-1 items-center justify-center">
+          <a href="#home" className="flex flex-col items-center" >
+            <i className="fa-solid fa-house-user xl:text-2xl text-xl"></i>
+            <span className="text-[10px]">Home</span>
+          </a>  
+      
+          <a href="#about" className="flex flex-col items-center">
+            <i className="fa-regular fa-address-card xl:text-2xl text-xl"></i>
+            <span className="text-[10px]">About</span>
           </a>
-        ))}
-      </nav>
-    </>
+          <a href="#projects" className="flex flex-col items-center">
+            <i className="fa-solid fa-list-check xl:text-2xl text-xl"></i>
+            <span className="text-[10px]">Projects</span>
+          </a>
+          <a href="#contact" className="flex flex-col items-center">
+            <i className="fa-regular fa-address-book xl:text-2xl text-xl"></i>
+            <span className="text-[10px]">Contact</span>
+          </a>
+          <div
+            onClick={() => setToggle(!isToggle)}
+            className={`${
+              isToggle
+                ? "fa-regular fa-sun text-2xl text-yellow-300"
+                : "fa-regular fa-moon text-2xl text-indigo-600"
+            } cursor-pointer `}></div>
+        </nav>
+      </header>
+    </section>
   );
 };
