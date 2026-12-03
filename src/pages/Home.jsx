@@ -57,10 +57,7 @@ export const Home = () => {
           <div aria-hidden="true" className="absolute -bottom-3 -right-3 left-5 top-5 rounded-[2rem] bg-blue-500" />
           <div className={`relative overflow-hidden rounded-[2rem] border-4 ${isToggle ? "border-slate-800 bg-slate-800" : "border-white bg-white"}`}>
             <img src="/images/leftImg.jpg" alt="Riejan Evangelista" width="640" height="800" className="aspect-[4/5] w-full object-cover object-top" />
-            <figcaption className={`flex flex-wrap items-center justify-between gap-2 px-5 py-4 ${isToggle ? "bg-slate-800" : "bg-white"}`}>
-              <span className="text-sm font-semibold">Always building. Always learning.</span>
-              <span className="font-mono text-xs text-blue-500" aria-hidden="true">&lt;/&gt;</span>
-            </figcaption>
+
           </div>
         </motion.figure>
       </div>
