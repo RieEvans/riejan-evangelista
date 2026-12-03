@@ -1,4 +1,5 @@
-﻿import { useContext } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
+import { useInView, useReducedMotion } from "framer-motion";
 import { ToggleContext } from "../Hooks/ThemeContext";
 
 const earlierProjects = [
@@ -30,6 +31,42 @@ const earlierProjects = [
 
 const repository = "https://github.com/RieEvans/sqlserver-dynamic-mcp";
 const linkStyle = "inline-flex items-center gap-2 rounded-md font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500";
+
+const commands = ["$listalldatabases", "$usedb PortfolioDB -v 2022", "List all tables in the selected database."];
+
+const CommandPreview = () => {
+  const panel = useRef(null);
+  const visible = useInView(panel);
+  const reducedMotion = useReducedMotion();
+  const [paused, setPaused] = useState(false);
+  const [typing, setTyping] = useState({ command: 0, characters: 0 });
+  const current = commands[typing.command];
+
+  useEffect(() => {
+    if (!visible || reducedMotion || paused) return;
+    const complete = typing.characters === current.length;
+    const timer = setTimeout(() => {
+      setTyping(complete
+        ? { command: (typing.command + 1) % commands.length, characters: 0 }
+        : { ...typing, characters: typing.characters + 1 });
+    }, complete ? 2200 : 80);
+    return () => clearTimeout(timer);
+  }, [visible, reducedMotion, paused, typing, current]);
+
+  return (
+    <div ref={panel}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="font-mono text-xs opacity-70">AI assistant - Command preview</p>
+        {!reducedMotion && <button type="button" onClick={() => setPaused(!paused)} aria-label={paused ? "Resume command animation" : "Pause command animation"} className="rounded px-2 py-1 text-xs opacity-70 hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500">{paused ? "Resume" : "Pause"}</button>}
+      </div>
+      <span className="sr-only">Example commands: list all databases, then select PortfolioDB on SQL Server 2022, then list its tables. This is an illustrative preview.</span>
+      <div aria-hidden="true" className="mt-3 min-h-[3rem] break-all font-mono text-sm leading-6">
+        {reducedMotion ? commands.slice(0, 2).map((command) => <p key={command}>{command}</p>) : current.slice(0, typing.characters)}
+        {!reducedMotion && <span className="ml-0.5 inline-block h-4 w-1.5 bg-blue-500 align-middle" />}
+      </div>
+    </div>
+  );
+};
 
 export const Projects = () => {
   const { isToggle } = useContext(ToggleContext);
@@ -64,7 +101,7 @@ export const Projects = () => {
               </p>
               <p className={`mt-3 text-sm leading-7 ${muted}`}>
                 <strong className={isToggle ? "text-slate-200" : "text-slate-800"}>Purpose: </strong>
-                Help AI assistants trace data relationships and investigate issues without manually sharing SQL snippets.
+                Help AI assistants debug data issues, analyze database architecture, and trace data relationships without manually sharing SQL snippets.
               </p>
               <ul aria-label="Technologies" className="mt-6 flex flex-wrap gap-2">
                 {["MCP", "SQL Server", "Node.js"].map((technology) => (
@@ -77,23 +114,18 @@ export const Projects = () => {
               </a>
             </div>
 
-            <div className={`${isToggle ? "bg-slate-950/50" : "bg-blue-50/70"} flex flex-col justify-center px-6 py-10 md:px-10`}>
+            <div className={`${isToggle ? "bg-slate-950/50" : "bg-blue-50/70"} relative flex flex-col justify-center px-6 pt-10 pb-20 md:px-10`}>
               <p className={`mb-6 font-mono text-xs uppercase tracking-widest ${muted}`}>From conversation to database</p>
               <div className={`rounded-xl border p-5 ${surface}`}>
-                <p className={`font-mono text-xs ${muted}`}>AI assistant</p>
-                <p className="mt-2 text-sm font-medium">Explore tables. Trace related records.</p>
+                <CommandPreview />
               </div>
               <div className="flex h-12 items-center justify-center text-blue-500" aria-hidden="true">↓</div>
               <div className="rounded-xl border border-blue-500 bg-blue-600 p-5 text-white">
                 <p className="font-mono text-xs text-blue-100">Model Context Protocol</p>
                 <p className="mt-2 text-sm font-semibold">sqlserver-dynamic-mcp</p>
               </div>
-              <div className="flex h-12 items-center justify-center text-blue-500" aria-hidden="true">↓</div>
-              <div className={`rounded-xl border p-5 ${surface}`}>
-                <p className={`font-mono text-xs ${muted}`}>SQL Server 2019 / 2022</p>
-                <p className="mt-2 text-sm font-medium">Databases → Tables → Records</p>
-              </div>
-              <p className={`mt-6 text-center text-xs ${muted}`}>Database discovery · SELECT queries · Windows installer</p>
+              <time dateTime="2026-12" className={`absolute bottom-6 right-6 text-xs font-medium md:right-10 ${muted}`}>December 2026</time>
+
             </div>
           </div>
         </article>
